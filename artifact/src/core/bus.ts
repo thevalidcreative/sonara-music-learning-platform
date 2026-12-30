@@ -1,0 +1,3 @@
+export class Bus<T> { private s = new Set<(x: T) => void>(); on(f: (x: T) => void) { this.s.add(f); return () => { this.s.delete(f); }; } emit(x: T) { for (const f of [...this.s]) f(x); } }
+/** Minimal observable value for React's useSyncExternalStore. */
+export class Cell<T> { private s = new Set<() => void>(); constructor(public v: T) {} set(x: T | ((p: T) => T)) { const n = typeof x === 'function' ? (x as (p: T) => T)(this.v) : x; if (n === this.v) return; this.v = n; this.s.forEach(f => f()); } sub = (f: () => void) => { this.s.add(f); return () => { this.s.delete(f); }; }; get = () => this.v; }

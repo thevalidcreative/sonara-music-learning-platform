@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const T={html:'text/html',js:'text/javascript',css:'text/css',wasm:'application/wasm',task:'application/octet-stream',bin:'application/octet-stream'};
+exports.serve=()=>new Promise(r=>{const s=http.createServer((q,p)=>{const f=path.join(__dirname,'../dist',q.url.split(/[?#]/)[0]==='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){p.writeHead(404);return p.end()}p.writeHead(200,{'content-type':T[f.split('.').pop()]});fs.createReadStream(f).pipe(p)}).listen(0,()=>r({s,url:`http://localhost:${s.address().port}/`}))});
+exports.open=async(args=[],ctx={})=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required',...args]}),c=await b.newContext({viewport:{width:1280,height:800},...ctx}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push('PAGE '+e.stack.slice(0,400)));p.on('console',m=>m.type()==='error'&&!/fonts.googleapis|ERR_/.test(m.text())&&errs.push('CON '+m.text().slice(0,300)));return{b,c,p,errs}};
+exports.OUT=process.env.OUT||require('os').tmpdir();

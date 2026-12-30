@@ -1,0 +1,2 @@
+import { analyse, hpss } from '../core/songanalysis';
+self.onmessage = (e: MessageEvent) => { const m = e.data, post = (x: any, t: Transferable[] = []) => (self as any).postMessage(x, t); try { if (m.type === 'analyse') post({ r: analyse(m.chs, m.sr, (p, what) => post({ p, what })) }); else { const r = hpss(m.x, p => post({ p, what: 'Separating sustained and struck sound' })); post({ r }, [r.harmonic.buffer as ArrayBuffer, r.percussive.buffer as ArrayBuffer]); } } catch (x: any) { post({ error: x?.message ?? 'Analysis failed.' }); } };

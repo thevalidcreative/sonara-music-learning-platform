@@ -1,0 +1,58 @@
+export const instruments = [
+  { id: 'keyboard', name: 'Piano and keyboard', short: 'Keyboard', lessons: 46, line: 'From finding middle C to gospel and jazz harmony.', body: 'The best-supported instrument. Notes fall towards the keys you need, finger numbers show which finger to use, and SONARA waits for you or keeps the tempo, as you choose.', learn: ['Note names, fingering and hand position', 'Scales, chords, inversions and progressions', 'Both hands together, then voicings and improvisation'],
+    inputs: [['MIDI', 'Exact', 'Notes, velocity and pedal, wherever your browser and Claude allow MIDI.'], ['Microphone', 'Strong', 'Single notes and most chords. Close, low clusters are harder to separate.'], ['Camera', 'Experimental', 'Hands and likely key presses, once the keys are lined up. It cannot tell octaves apart.']], limit: 'A camera alone is not enough to score a performance. Pair it with the microphone.' },
+  { id: 'drums', name: 'Drums', short: 'Drums', lessons: 34, line: 'Grip, grooves, rudiments, fills and independence.', body: 'Follow standard drum notation or a moving lane for each drum. SONARA times every strike against the beat, so you can see whether you rush or drag.', learn: ['Counting, the backbeat and steady hi-hats', 'Ghost notes, paradiddles and fills', 'Jazz, funk, gospel and linear playing'],
+    inputs: [['Electronic kit by MIDI', 'Exact', 'Each pad and its velocity.'], ['Microphone', 'Partial', 'When you hit is dependable. Which drum you hit is an estimate, and improves once you teach it your kit.'], ['Camera', 'Experimental', 'Stick tips are inferred from your grip. Very fast strokes blur.']], limit: 'Two drums struck at once can sound like one to a single microphone. SONARA does not mark you down for that.' },
+  { id: 'bass', name: 'Bass guitar', short: 'Bass', lessons: 15, line: 'Lock in with the drums and hold down the harmony.', body: 'See each note as a string and fret, play it at your own pace, then prove it in time.', learn: ['Tuning, plucking and fretting', 'Root notes, scales and arpeggios', 'Walking lines and playing with drums'],
+    inputs: [['Microphone', 'Strong', 'One note at a time, down to low E. Small laptop microphones pick up low notes weakly, so sit close to the amp.'], ['Camera', 'Hints only', 'General hand shape. It does not read strings or frets.']], limit: 'The same note exists in several places on the neck. SONARA hears the note, not the string you chose.' },
+  { id: 'lead', name: 'Lead guitar', short: 'Lead guitar', lessons: 14, line: 'Scales, phrasing, and the touch that makes notes sing.', body: 'Work from the pentatonic box to bends, slides, vibrato and improvised phrases, one measured step at a time.', learn: ['Picking, fretting and string names', 'Pentatonic, major and minor scales', 'Bends, legato, vibrato and phrasing'],
+    inputs: [['Microphone', 'Strong', 'Single-note lines on a clean or lightly driven sound. Heavy distortion confuses pitch.'], ['Camera', 'Hints only', 'General hand shape. It does not read strings or frets.']], limit: 'Strummed chords are harder to read than single notes, so lead playing is the focus.' },
+] as const;
+export const steps = [
+  ['Choose an instrument', 'Keyboard, drums, bass or lead guitar. Each keeps its own path and its own progress.'],
+  ['Find your level', 'Six short questions and one rhythm test your ear, theory and pulse. You can override the result.'],
+  ['Set up your inputs', 'Turn on the microphone, the camera, a MIDI device, or none of them. You are asked before anything starts.'],
+  ['Watch, then play', 'See and hear the exercise first. In Guided mode SONARA waits until you play the right note.'],
+  ['Get specific feedback', 'Which note, how early or late, and which finger to try. Every detection is marked confirmed, estimated or uncertain.'],
+  ['Prove it', 'Challenge mode hides the hints. An assessment at full tempo completes the lesson.'],
+  ['Follow a path that adapts', 'Your next lesson comes from your own scores, weak skills and repeated mistakes.'],
+] as const;
+export const features = [
+  ['AI Music Instructor', 'Ask why a passage keeps going wrong. Powered by Claude, it works from your measured results and says so when it has none.', 'Uses your own Claude allowance'],
+  ['Real-Time Camera Recognition', 'Follows 21 points on each hand and compares them with your keyboard or kit.', 'Experimental'],
+  ['Audio and Note Detection', 'Finds pitch, chords and strikes from an ordinary microphone, and tells you how sure it is.', 'Best in a quiet room'],
+  ['Interactive Keyboard', 'Play by mouse, touch or computer keys, with note names, finger numbers and falling notes.', ''],
+  ['Interactive Drum Kit', 'Nine playable pieces, a metronome and standard drum notation.', ''],
+  ['Personalised Learning Paths', '109 lessons across four instruments, ordered by what your playing shows you need.', ''],
+  ['Song Learning Studio', 'Learn six original pieces, load your own MIDI files, or analyse a recording. Slow it down, repeat a section, practise one part.', 'Recording analysis is an estimate you can correct'],
+  ['Music Theory Academy', 'Scales, chords, progressions and the circle of fifths, all playable as you read.', ''],
+  ['Performance Evaluation', 'Separate scores for notes, pitch, timing, consistency and completion, each with its working shown.', ''],
+  ['MIDI Integration', 'Exact notes, velocity and pedal from a connected instrument.', 'May be blocked inside Claude'],
+  ['Practice Analytics', 'Practice time, accuracy over time, weakest skills, recurring mistakes and a weekly summary.', ''],
+  ['Ear Training', 'Intervals, chord types and notes in a key, at three levels.', ''],
+] as const;
+export const faqs = [
+  ['What is SONARA?', 'A music learning app for piano and keyboard, drums, bass and lead guitar. It follows what you play, shows you what to fix, and chooses what to practise next.'],
+  ['How does it work?', 'You choose a lesson and play. SONARA compares the notes and timing it detects with the notes in the exercise, then gives feedback and a score. The detection runs on your own device.'],
+  ['Do I need a MIDI keyboard?', 'No. A microphone near an acoustic or electric instrument is enough. Where MIDI is available it is the most accurate option, because the instrument reports each note itself.'],
+  ['Can I use an ordinary laptop camera?', 'Yes, for hand tracking. Angle it so that your hands and the whole playing area are in view. Tracking is experimental and works best alongside the microphone.'],
+  ['Can I use my phone camera?', 'Only where your phone’s browser gives the app camera access. Claude’s own mobile apps do not pass the camera or microphone to apps like this one. A laptop or desktop browser is the better choice.'],
+  ['Does it listen to me play?', 'Only after you turn the microphone on, and only until you turn it off. The sound is analysed on your device and is not recorded or uploaded.'],
+  ['Can it teach me piano from scratch?', 'Yes. The keyboard course starts with how the keys are laid out and assumes nothing.'],
+  ['Can it teach me drums?', 'Yes. There are 34 lessons, from holding the sticks to jazz, funk and gospel. You can begin on the on-screen kit or a practice pad.'],
+  ['Can it teach me bass guitar?', 'Yes. There are 15 lessons covering technique, scales, arpeggios and walking lines.'],
+  ['Can it teach me lead guitar?', 'Yes. There are 14 lessons on single-note playing: scales, bends, slides, vibrato and improvisation.'],
+  ['Does it teach music theory?', 'Yes, inside the lessons and through playable tools for scales, chords, progressions, keys and the circle of fifths.'],
+  ['Can I upload songs?', 'You can load MIDI files and analyse audio recordings that you have the right to use. They stay on your device. Results from a recording are estimates, and you can correct them.'],
+  ['Can I practise without an instrument?', 'Yes. The on-screen piano, drum kit and fretboards are playable with a mouse, touch or computer keys, and are scored in the same way.'],
+  ['Does it need special hardware?', 'No. You need a recent browser and, for real instruments, a microphone. Headphones let you hear the metronome without it reaching the microphone.'],
+  ['How does Claude power the instructor?', 'When you ask a question, Claude receives your lesson, level and measured results as text, and answers from them. It never receives your video or sound. Live note detection and scoring do not use Claude.'],
+  ['Do I need a Claude account?', 'The app runs on claude.ai, which may ask you to sign in. The conversational instructor always needs an account and counts towards your own Claude usage.'],
+  ['Does it store camera footage?', 'No. Frames are read in memory, turned into hand positions, and discarded. An indicator stays on while the camera is active.'],
+  ['What if the camera cannot recognise my instrument?', 'You can mark the corners of the keyboard or place the drums by hand. You can also leave the camera off: the microphone, MIDI and on-screen instruments do the scoring without it.'],
+] as const;
+export const levels = [
+  { name: 'Beginner', for: 'You are new, or nearly new.', ex: ['Identifying white keys', 'The snare backbeat', 'Standard tuning'] },
+  { name: 'Intermediate', for: 'You know some chords or beats and can keep a pulse.', ex: ['Left-hand accompaniment', 'Paradiddles', 'Slides'] },
+  { name: 'Advanced', for: 'You want richer harmony, speed and control.', ex: ['Secondary dominants', 'Linear drumming', 'Walking bass'] },
+] as const;

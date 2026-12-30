@@ -1,0 +1,2 @@
+'use client';
+export default function Err({ reset }: { error: Error; reset: () => void }) { return <section className="wrap grid min-h-[70vh] content-center justify-items-start gap-6"><h1 className="h1">Something went wrong</h1><p className="lead text-mute">The page could not be shown. Trying again usually fixes it.</p><button className="btn btn-play" onClick={reset}>Try again</button></section>; }

@@ -1,0 +1,4 @@
+import { Final, PageHead } from '@/components/ui';
+import { features } from '@/lib/content';
+export const metadata = { title: 'Features', description: 'Note detection, hand tracking, an AI instructor, 109 lessons, a song studio, theory tools, ear training and analytics for four instruments.', alternates: { canonical: '/features' } };
+export default function Page() { return <><PageHead title="Everything between the first note and the last bar">Twelve parts that share one record of how you play. Limits are noted beside the feature they affect.</PageHead><section className="border-t border-rule"><ul className="wrap grid gap-x-14 pb-24 md:grid-cols-2">{features.map(([t, d, n]) => <li key={t} className="grid content-start gap-2 border-b border-rule py-9"><h2 className="text-[25px]">{t}</h2><p className="max-w-[52ch] text-mute">{d}</p>{n && <p className="text-[15px] text-amber">{n}</p>}</li>)}</ul></section><Final/></>; }

@@ -1,0 +1,6 @@
+import { build } from 'esbuild'; import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'fs'; import { dirname, resolve } from 'path';
+rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/vision', { recursive: true });
+const inline = { name: 'inline-worker', setup(b) { b.onResolve({ filter: /^inline-worker:/ }, a => ({ path: resolve(dirname(a.importer), a.path.slice(14)), namespace: 'iw' })); b.onLoad({ filter: /.*/, namespace: 'iw' }, async a => { const r = await build({ entryPoints: [a.path], bundle: true, write: false, format: 'iife', target: 'es2022' }); return { contents: r.outputFiles[0].text, loader: 'text' }; }); } };
+await build({ entryPoints: { app: 'src/main.tsx', style: 'src/style.css' }, bundle: true, outdir: 'dist', alias: { tone: './node_modules/tone/build/esm/index.js' }, format: 'esm', target: 'es2022', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, plugins: [inline], legalComments: 'eof', logLevel: 'warning', minifySyntax: true });
+cpSync('src/index.html', 'dist/index.html'); cpSync('vendor/hand_landmarker.task', 'dist/vision/hand_landmarker.task');
+for (const f of ['vision_wasm_internal.js', 'vision_wasm_internal.wasm']) writeFileSync('dist/vision/' + f, readFileSync('node_modules/@mediapipe/tasks-vision/wasm/' + f));
